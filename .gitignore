@@ -1,0 +1,37 @@
+# --- Secrets & Keys ---
+keys/
+*.p8
+*.pem
+*.key
+.env
+*.env
+
+# --- Terraform ---
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+tfplan
+plan.txt
+.terraform.lock.hcl
+
+# --- Airflow Runtime & Logs ---
+airflow/airflow-home/
+airflow/logs/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# --- Local Datasets
+data/*.csv
+
+# --- OS & IDE ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

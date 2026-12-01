@@ -1,0 +1,17 @@
+project_id  = "your-gcp-project-id"
+region      = "europe-west3"
+bucket_name = "your-unique-bucket-name"
+
+snowflake_org               = "YOUR_ORG"
+snowflake_account           = "YOUR_ACCOUNT"
+snowflake_user              = "YOUR_USER"
+snowflake_role              = "SYSADMIN"
+snowflake_accountadmin_role = "ACCOUNTADMIN"
+snowflake_private_key_path  = "../keys/tf_rsa_key.p8"
+
+upload_dataset  = true # data to gs://bucket/batch/
+dataset_path    = "../data/Airline_Dataset.csv"
+enable_snowpipe = false #at start false
+create_pipe     = false #at start false
+analyst_roles   = ["ANALYST_DE", "ANALYST_US"]
+create_secure_view = false #at start false

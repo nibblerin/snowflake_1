@@ -1,0 +1,33 @@
+--1st (i did DELETE FROM DWH_DB.GOLD.FACT_FLIGHT WHERE FLIGHT_BK = 'cec99f1043d30b76a536b2b3d627d71b'; before)
+INSERT INTO DWH_DB.GOLD.FACT_FLIGHT
+SELECT *
+FROM DWH_DB.GOLD.FACT_FLIGHT
+AT (
+    TIMESTAMP => '2026-11-30 05:45:12.864 -0800'::TIMESTAMP_LTZ
+)
+WHERE FLIGHT_BK = 'cec99f1043d30b76a536b2b3d627d71b'
+  AND NOT EXISTS (
+      SELECT 1
+      FROM DWH_DB.GOLD.FACT_FLIGHT current_flight
+      WHERE current_flight.FLIGHT_BK =
+            FACT_FLIGHT.FLIGHT_BK
+  );
+  --2nd
+-- i ruined my clone with UPDATE DWH_DB.GOLD.FACT_FLIGHT_TT_TEST
+/* SET FLIGHT_STATUS = 'Delayed'
+WHERE FLIGHT_BK IN (
+    SELECT FLIGHT_BK
+    FROM DWH_DB.GOLD.FACT_FLIGHT_TT_TEST
+    WHERE FLIGHT_STATUS = 'On Time'
+    LIMIT 5
+); */
+-- i used offset here instead of solid timestamp to try different features, but i see that offset is not that reliable
+UPDATE DWH_DB.GOLD.FACT_FLIGHT_TT_TEST AS target
+SET FLIGHT_STATUS = hist.FLIGHT_STATUS
+FROM (
+    SELECT FLIGHT_BK, FLIGHT_STATUS
+    FROM DWH_DB.GOLD.FACT_FLIGHT_TT_TEST
+    AT (OFFSET => -60 * 4)
+) AS hist
+WHERE target.FLIGHT_BK = hist.FLIGHT_BK
+  AND target.FLIGHT_STATUS <> hist.FLIGHT_STATUS;

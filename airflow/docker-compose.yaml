@@ -1,0 +1,18 @@
+services:
+  airflow:
+    build: .
+    user: "${AIRFLOW_UID:-50000}:0"
+    command: standalone
+    ports:
+      - "8080:8080"
+    env_file: .env
+    environment:
+      PYTHONPATH: /opt/airflow/dags
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./logs:/opt/airflow/logs
+      - ../keys:/opt/airflow/keys:ro
+      - ./airflow-home:/opt/airflow
+      - ../snowflake:/opt/airflow/sql:ro
