@@ -46,3 +46,11 @@ resource "google_storage_bucket_iam_member" "sf_bucket_reader" {
   role   = "roles/storage.legacyBucketReader"
   member = "serviceAccount:${local.snowflake_storage_sa}"
 }
+
+resource "local_file" "airflow_env" {
+  filename = "${path.module}/../airflow/.env"
+
+  content = <<-EOT
+AIRFLOW_VAR_GCS_BUCKET_NAME=${var.bucket_name}
+EOT
+}

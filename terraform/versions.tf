@@ -10,6 +10,10 @@ terraform {
       source  = "snowflakedb/snowflake"
       version = "~> 2.24"
     }
+    local = {
+      source  = "hashicorp/local"
+      version = "~> 2.9"
+}
   }
 }
 
